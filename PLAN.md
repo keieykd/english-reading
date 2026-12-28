@@ -123,7 +123,7 @@
 |---|---|
 | repo | `english-reading`，public |
 | Pages | main 分支 `/docs` 資料夾 |
-| git 身分 | **只設 local**，`user.email = keieykd@gmail.com` |
+| git 身分 | **只設 local**，`user.email = your-private-email@example.com` |
 | 手機網頁 | 單一 HTML、內容全內嵌、**零外部請求** → 捷運斷網照讀 |
 | 檔案 | 本機資料夾＝工作區；GitHub＝閱讀區；兩邊都存 |
 | 進度 | `progress.md`（給你看）+ commit 歷史（驗收依據） |
