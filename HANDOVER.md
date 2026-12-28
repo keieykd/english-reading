@@ -347,13 +347,13 @@ sh scripts/install-hooks.sh
 已用反向測試確認會擋。
 
 ### 6.3 GitHub 推送必須用 noreply 信箱
-public repo 直接用 `keieykd@gmail.com` 會被擋：
+public repo 直接用 `your-private-email@example.com` 會被擋：
 `GH007: Your push would publish a private email address`
 
 repo 的 local 設定（**不要改成 global**，這是公司電腦）：
 ```
-user.name  = Eason Chen
-user.email = 7703663+keieykd@users.noreply.github.com
+user.name  = GitHub user
+user.email = YOUR_ID+USERNAME@users.noreply.github.com
 ```
 全域 git 身分**必須保持未設定**，否則未來公司專案的 commit 會掛上私人信箱。
 
@@ -436,10 +436,11 @@ user.email = 7703663+keieykd@users.noreply.github.com
 | 10 | **把 `lines.join("
 ")` 的跳脫寫成真實換行** | 字串literal 被切斷 → **整份 inline script 語法錯誤 → 全站腳本靜默死亡**（今天卡片、分頁、診斷卷全失效），而 HTML 外觀完全正常。**差點推上線** | 這就是 `scripts/pre-commit` 存在的原因。**clone 後立刻 `sh scripts/install-hooks.sh`** |
 | 11 | **用 Python 腳本硬改 CRLF 檔案，連續三次修不掉** | 浪費多次往返，還一度以為是檔案被鎖 | `docs/index.html` 是 **CRLF**。`split('
-')` 會留 ``、位元組比對會失敗。**大段改動請用編輯工具做精確字串取代** |
+')` 會留 `
+`、位元組比對會失敗。**大段改動請用編輯工具做精確字串取代** |
 | 12 | **pre-commit hook 放在 `.git/hooks/`** | 那個目錄不會被 commit，接手者 clone 下來**等於沒有防護** | 已移入 `scripts/` 版控 |
 | 13 | **shell script 存成 CRLF** | 在 Linux/macOS 會噴 `bad interpreter: /bin/sh^M`，`install-hooks.sh` 直接無法執行 | 已加 `.gitattributes` 強制 `*.sh` 用 LF。靠 git 的警告才發現 |
-| 14 | **第一次 push 用真實 Gmail** | 被 `GH007` 擋下。若沒擋，**私人信箱會永久公開在 public repo 的每個 commit** | 必須用 `7703663+keieykd@users.noreply.github.com`，且**只設 local**（見 §6.3） |
+| 14 | **第一次 push 用真實 Gmail** | 被 `GH007` 擋下。若沒擋，**私人信箱會永久公開在 public repo 的每個 commit** | 必須用 `YOUR_ID+USERNAME@users.noreply.github.com`，且**只設 local**（見 §6.3） |
 | 15 | 只教使用者把 Pages 設成 `/docs`，沒做保險 | 他設成 root，打開看到的是 **README 而不是 App** | 已加根目錄轉址頁 + `.nojekyll`，**兩種設定都能動** |
 | 16 | CSS 寫出 `--warn:#d9a košt;` 這種垃圾值 | 深色模式色票壞掉 | 大段 CSS 用腳本產生時**要回頭檢查輸出**，不要只看有沒有報錯 |
 
