@@ -1,6 +1,6 @@
 # english-reading
 
-Eason 的英文閱讀加強計畫 — 2026/09/10 ~ 2026/10/08
+學習者 的英文閱讀加強計畫 — 2026/09/10 ~ 2026/10/08
 
 ### 👉 每天打開這個：https://keieykd.github.io/english-reading/
 
